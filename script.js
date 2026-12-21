@@ -84,3 +84,61 @@ if (lightbox && lightboxImg) {
         lightbox.classList.remove("active");
     });
 }
+// 個別HTMLは管理画面の読み込み元でもあるため、表示時だけ組み替える。
+function showProfile(table) {
+    const title = table.previousElementSibling;
+    if (!title?.matches("h1")) return;
+    const rows = Array.from(table.rows);
+    const description = rows.pop()?.cells[0];
+    if (!description || ![0, 2].includes(rows.length)) return;
+
+    const lines = cell => Array.from(cell.childNodes, node =>
+        node.nodeName === "BR" ? "\n" : node.textContent.trim()
+    ).join("").split("\n").map(line => line.trim()).filter(Boolean);
+    const fields = rows.length ? Array.from(rows[0].cells, (label, i) => ({
+        label: label.textContent.trim(),
+        values: lines(rows[1].cells[i])
+    })).filter(field => field.values.length) : [];
+    const name = fields.find(field => field.label === "名前");
+    const profile = document.createElement("section");
+    profile.className = "profile";
+    function add(parent, tag, text, className) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        el.textContent = text;
+        parent.append(el);
+        return el;
+    }
+
+    const heading = title.textContent.trim();
+    const [mainName, ...aliases] = name?.values ?? [heading];
+    if (name && heading && heading !== mainName) add(profile, "p", heading, "profile-title");
+    const parts = mainName.match(/^(.+?)\s+([（(].+[）)])$/);
+    const h1 = add(profile, "h1", "");
+    (parts ? parts[1] : mainName).split("・").forEach((word, index) => {
+        if (index) h1.append("・", document.createElement("wbr"));
+        h1.append(word);
+    });
+    if (parts) add(h1, "span", parts[2]);
+    if (aliases.length) add(profile, "p", aliases.join("\n"), "profile-alias");
+
+    const facts = fields.filter(field => field !== name);
+    if (facts.length) {
+        const list = add(profile, "dl", "");
+        for (const {label, values} of facts) {
+            const item = add(list, "div", "");
+            add(item, "dt", label);
+            add(item, "dd", values.join("・"));
+        }
+    }
+    const notes = lines(description);
+    if (notes.length) {
+        const body = add(profile, "div", "", "profile-description");
+        for (const line of notes) add(body, "p", line.replace(/^・\s*/, ""));
+    }
+    title.replaceWith(profile);
+    table.remove();
+}
+
+const profileTable = document.querySelector("main > h1 + table");
+if (profileTable) showProfile(profileTable);
