@@ -11,21 +11,24 @@
         "id": "ruotajanedesh",
         "name": "ルオータ",
         "image": "img/02ruotajanedesh/260728_2.png",
-        "link": "char/ruotajanedesh/"
+        "link": "char/ruotajanedesh/",
+        "headingColor": "purple"
     },
     {
         "number": "03",
         "id": "mihua",
         "name": "ミーファ",
         "image": "img/03mihua/230216_3.png",
-        "link": "char/mihua"
+        "link": "char/mihua",
+        "headingColor": "orange"
     },
     {
         "number": "04",
         "id": "kurokiuruu",
         "name": "うるう",
         "image": "img/04kurokiuruu/221216_2.png",
-        "link": "char/kurokiuruu"
+        "link": "char/kurokiuruu",
+        "headingColor": "gray"
     },
     {
         "number": "05",
@@ -53,14 +56,16 @@
         "id": "milphine",
         "name": "ミルフィ",
         "image": "img/08milphine/240110_2.png",
-        "link": "char/milphine"
+        "link": "char/milphine",
+        "headingColor": "pink"
     },
     {
         "number": "09",
         "id": "xiaoyue",
         "name": "シャオ",
         "image": "img/09xiaoyue/240110_3.png",
-        "link": "char/xiaoyue"
+        "link": "char/xiaoyue",
+        "headingColor": "green"
     },
     {
         "number": "10",
@@ -74,14 +79,16 @@
         "id": "mochidukiayame",
         "name": "あやめ",
         "image": "img/11mochidukiayame/240830-4_2.png",
-        "link": "char/mochidukiayame"
+        "link": "char/mochidukiayame",
+        "headingColor": "blue"
     },
     {
         "number": "12",
         "id": "nav",
         "name": "ナヴ",
         "image": "img/12nav/221126_2.png",
-        "link": "char/nav"
+        "link": "char/nav",
+        "headingColor": "yellow"
     },
     {
         "number": "13",
@@ -95,7 +102,8 @@
         "id": "sakurabaakane",
         "name": "あかね",
         "image": "img/14sakurabaakane/231026_2.png",
-        "link": "char/sakurabaakane"
+        "link": "char/sakurabaakane",
+        "headingColor": "yellow"
     },
     {
         "number": "15",
@@ -109,14 +117,16 @@
         "id": "irisiatrichroma",
         "name": "アイリス",
         "image": "img/16irisiatrichroma/251026_2.png",
-        "link": "char/irisiatrichroma"
+        "link": "char/irisiatrichroma",
+        "headingColor": "cyan"
     },
     {
         "number": "17",
         "id": "linnelgravelier",
         "name": "リンネル",
         "image": "img/17linnelgravelier/260219_2.png",
-        "link": "char/linnelgravelier"
+        "link": "char/linnelgravelier",
+        "headingColor": "green"
     },
     {
         "number": "18",
@@ -130,14 +140,16 @@
         "id": "amarurukomugi",
         "name": "こむぎ",
         "image": "img/19amarurukomugi/240830-8_2.png",
-        "link": "char/amarurukomugi"
+        "link": "char/amarurukomugi",
+        "headingColor": "yellow"
     },
     {
         "number": "20",
         "id": "mariellarosaverita",
         "name": "マリー",
         "image": "img/20mariellarosaverita/240830-9_2.png",
-        "link": "char/mariellarosaverita"
+        "link": "char/mariellarosaverita",
+        "headingColor": "cyan"
     },
     {
         "number": "21",
