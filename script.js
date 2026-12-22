@@ -112,7 +112,31 @@ function showProfile(table) {
 
     const heading = title.textContent.trim();
     const [mainName, ...aliases] = name?.values ?? [heading];
-    if (name && heading && heading !== mainName) add(profile, "p", heading, "profile-title");
+    if (name && heading && heading !== mainName) {
+        const caption = add(profile, "p", heading, "profile-title");
+        caption.dataset.headingColor = "red";
+        async function applyColor(mode, cover) {
+            if (mode && mode !== "auto") {
+                caption.dataset.headingColor = mode;
+            } else if (cover) {
+                const {detectColor} = await import("./heading-color.js");
+                caption.dataset.headingColor = await detectColor(basePath + cover);
+            }
+        }
+        // 旧データには同じidがあるため、個別ページのフォルダー名で照合する。
+        if (isCharPage) {
+            const slug = location.pathname.split("/char/")[1].split("/")[0];
+            fetch(basePath + "characters.json", {cache: "no-cache"})
+                .then(response => response.json())
+                .then(rows => {
+                    const card = rows.find(row => row.link?.split("/")[1] === slug);
+                    return applyColor(card?.headingColor, card?.image);
+                })
+                .catch(() => { /* 一覧を取得できない場合も標準色で表示 */ });
+        } else {
+            applyColor(title.dataset.headingColor, title.dataset.cover).catch(() => {});
+        }
+    }
     const parts = mainName.match(/^(.+?)\s+([（(].+[）)])$/);
     const h1 = add(profile, "h1", "");
     (parts ? parts[1] : mainName).split("・").forEach((word, index) => {

@@ -11,8 +11,19 @@
     margin: 0;
 }
 
+/* キャッチコピーと管理画面の色見本で共有。未指定・未知の値は赤。 */
+[data-heading-color] { --heading-color: #f2babb; }
+[data-heading-color="orange"] { --heading-color: #ffb57b; }
+[data-heading-color="yellow"] { --heading-color: #f4da83; }
+[data-heading-color="green"]  { --heading-color: #9edca6; }
+[data-heading-color="cyan"]   { --heading-color: #8cdeeb; }
+[data-heading-color="blue"]   { --heading-color: #9dbfff; }
+[data-heading-color="purple"] { --heading-color: #c6a9ff; }
+[data-heading-color="pink"]   { --heading-color: #f7a6d7; }
+[data-heading-color="gray"]   { --heading-color: #cdcdcd; }
+
 .profile-title {
-    color: #f2babb;
+    color: var(--heading-color);
     font-size: clamp(.9rem, 1.6vw, 1.05rem);
     font-weight: 600;
     letter-spacing: .06em;
